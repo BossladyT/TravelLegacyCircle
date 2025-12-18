@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prozperia Legacy Circle | Private Travel Access</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --blue: #1e4fd8;
+      --light-blue: #9fd3ff;
+      --orange: #ff8a2a;
+      --gold: #ffb703;
+      --glass: rgba(255,255,255,0.18);
+      --blur: blur(14px);
+      --highlight-bg: rgba(255, 140, 42, 0.2);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:'Inter', sans-serif; background: linear-gradient(135deg, #9fd3ff 0%, #1e4fd8 45%, #ff8a2a 100%); color:#fff; overflow-x:hidden; }
+    h1,h2,h3 { font-family:'Playfair Display', serif; margin:0 0 16px; }
+    section { padding:80px 20px; max-width:1200px; margin:auto; }
+    .glass { background: var(--glass); backdrop-filter: var(--blur); border-radius:20px; padding:40px; box-shadow:0 20px 60px rgba(0,0,0,0.25); }
+
+    /* HERO */
+    .hero { text-align:center; padding-top:100px; position:relative; }
+    .hero img.logo { max-width:180px; margin-bottom:20px; }
+    .hero img.background-aesthetic { position:absolute; top:10%; right:5%; width:180px; opacity:0.35; border-radius:20px; }
+    .hero h1 { font-size:3rem; }
+    .hero p.subtitle { font-size:1.1rem; color:#fff; margin:8px 0 20px; }
+    .price { font-size:2.5rem; font-weight:700; color: var(--blue); margin:20px 0; font-family: 'Playfair Display', serif; }
+    .cta { display:inline-flex; align-items:center; gap:12px; background:linear-gradient(135deg, var(--orange), var(--gold)); color:#000; padding:18px 36px; border-radius:50px; font-weight:600; text-decoration:none; margin-top:30px; font-size:1.1rem; }
+    .cta i { font-size:1.4rem; }
+
+    /* SPOTS BAR */
+    .spots-bar { background: rgba(255,255,255,0.15); border-radius:50px; width:80%; margin:15px auto; height:20px; position:relative; }
+    .spots-fill { background: var(--orange); height:100%; width:10%; border-radius:50px; transition:width 0.5s; }
+    .spots-text { text-align:center; font-weight:600; margin-bottom:20px; }
+
+    /* INTRO AFTER SPOTS */
+    .intro-section { margin-top:30px; text-align:center; font-weight:500; }
+    .intro-section p { font-size:1.15rem; max-width:800px; margin:auto; color:#fff; line-height:1.8; font-weight:600; }
+    .intro-section img { margin-top:20px; width:220px; border-radius:18px; opacity:0.35; }
+
+    /* BENEFITS */
+    .benefits { margin-top:40px; }
+    .benefit-item { background: rgba(255, 140, 42, 0.2); padding:20px 24px; border-radius:16px; display:flex; align-items:flex-start; gap:16px; margin-bottom:16px; }
+    .benefit-item img { width:40px; height:40px; flex-shrink:0; }
+    .benefit-item h3 { margin:0 0 6px; font-size:1.2rem; color:#ffd700; font-weight:700; }
+    .benefit-item p { margin:0; font-size:0.95rem; color:#fff; }
+
+    /* PLATFORM BULLETS */
+    .platform-list { margin-top:30px; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:15px; }
+    .platform-list li { background: rgba(255,255,255,0.1); padding:12px 16px; border-radius:12px; font-weight:500; font-size:1rem; display:flex; align-items:center; gap:10px; transition:0.3s; }
+    .platform-list li:hover { background: rgba(255,255,255,0.2); transform: translateY(-3px); }
+    .platform-list li i { color: #ffd700; font-size:1.1rem; }
+
+    /* TIMER */
+    .timer-container { display:flex; justify-content:center; gap:15px; margin:20px 0; }
+    .timer-box { border:3px solid #ffd700; border-radius:15px; padding:15px 20px; min-width:80px; text-align:center; font-weight:700; font-size:1.3rem; background: rgba(0,0,0,0.2); }
+    .timer-box span { display:block; font-size:0.8rem; font-weight:500; margin-top:4px; color:#fff; }
+
+    /* FAQ */
+    details { background: rgba(0,0,0,0.25); padding:18px; border-radius:14px; margin-bottom:14px; cursor:pointer; }
+    summary { font-weight:600; color:#ffd700; }
+
+    footer { text-align:center; padding:40px 20px; font-size:0.9rem; opacity:0.9; }
+
+    @media (max-width:768px) {
+      .hero h1{font-size:2.2rem;} 
+      .price{font-size:2rem;} 
+      .timer-box{font-size:1.1rem; min-width:60px; padding:10px 12px;} 
+      .intro-section p{font-size:1.05rem;} 
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img class="logo" src="https://i.imgur.com/0n8u8Ep.png" alt="Prozperia Logo">
+    <img class="background-aesthetic" src="https://i.imgur.com/vbuA3d7.png" alt="Aesthetic Travel Graphic">
+    <h1>Prozperia Legacy Circle</h1>
+    <p class="subtitle">Elite Travel Privilege • Early-Access Advantage • Legacy Positioning</p>
+    <div class="price">$2,500 USD — Unlock $5,000 USD in Hotel Credits</div>
+
+    <!-- Timer -->
+    <div class="timer-container" id="countdownContainer">
+      <div class="timer-box" id="daysBox">--<span>Days</span></div>
+      <div class="timer-box" id="hoursBox">--<span>Hours</span></div>
+      <div class="timer-box" id="minutesBox">--<span>Minutes</span></div>
+      <div class="timer-box" id="secondsBox">--<span>Seconds</span></div>
+    </div>
+
+    <div class="spots-bar">
+      <div class="spots-fill" id="spotsFill"></div>
+    </div>
+    <div class="spots-text">Spots Taken: 10 of 100</div>
+
+    <!-- Intro Section After Spots -->
+    <div class="intro-section">
+      <p>An Invitation Reserved for the Few<br>The Prozperia Legacy Circle is a premium, one-time access package created for individuals who value travel, foresight, and early positioning. It combines tangible lifestyle benefits with strategic placement inside the Prozperia ecosystem.<br>This is not a public promotion. Once the 100 global Legacy Circle positions are filled, this entry point will never be offered again.</p>
+      <img src="https://i.imgur.com/vbuA3d7.png" alt="Travel Aesthetic">
+    </div>
+
+    <a class="cta" href="https://wa.me/18683719412?text=Good%20day,%20I%20would%20like%20to%20gain%20access%20to%20this%20Exclusive%20Legacy%20Offer,%20how%20can%20I%20get%20started?">
+      <i class="fab fa-whatsapp"></i> Secure a Legacy Position
+    </a>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="glass">
+    <h2>All Legacy Circle Benefits</h2>
+    <div class="benefits">
+      <div class="benefit-item"><img src="https://i.imgur.com/FPgytXL.png"><div><h3>$5,000 Hotel Credits</h3><p>USD equivalent, $2,500 invested unlocks double value in hotel credits. Structured release over 12 months. Non-cash, non-transferable, valid 5 years.</p></div></div>
+      <div class="benefit-item"><img src="https://i.imgur.com/iwXii7v.png"><div><h3>Legacy Vacation Certificate</h3><p>One hotel stay for member + guest, 3–7 nights, select destinations. Guest covers airfare, taxes, resort fees. Redeemable within 18 months.</p></div></div>
+      <div class="benefit-item"><img src="https://i.imgur.com/pwEcV1b.jpg"><div><h3>12-Month Complimentary Membership</h3><p>Zero monthly fees, double reward credits for one year.</p></div></div>
+      <div class="benefit-item"><img src="https://i.imgur.com/FPgytXL.png"><div><h3>Priority Top Tier Placement</h3><p>Exclusive placement above all future standard members. Designed for serious builders. No income guarantees.</p></div></div>
+      <div class="benefit-item"><img src="https://i.imgur.com/iwXii7v.png"><div><h3>Legacy Training & Inner Circle Access</h3><p>Advanced leadership & duplication training, private community access, early access to launches & markets.</p></div></div>
+      <div class="benefit-item"><img src="https://i.imgur.com/FPgytXL.png"><div><h3>Recognition & Status</h3><p>Legacy Circle badge & priority recognition on calls and events.</p></div></div>
+    </div>
+  </section>
+
+  <!-- PLATFORM ACCESS BULLETS -->
+  <section class="glass">
+    <h2>Full Travel Platform Access</h2>
+    <ul class="platform-list">
+      <li><i class="fas fa-check-circle"></i> Hotels</li>
+      <li><i class="fas fa-check-circle"></i> Flights</li>
+      <li><i class="fas fa-check-circle"></i> Activities</li>
+      <li><i class="fas fa-check-circle"></i> Rental Weeks</li>
+      <li><i class="fas fa-check-circle"></i> Cruises</li>
+      <li><i class="fas fa-check-circle"></i> Ride Center</li>
+      <li><i class="fas fa-check-circle"></i> Tours</li>
+      <li><i class="fas fa-check-circle"></i> Events & Tickets</li>
+      <li><i class="fas fa-check-circle"></i> Reconfirm.AI Every Hotel Reservation</li>
+      <li><i class="fas fa-check-circle"></i> Best Price Promise</li>
+      <li><i class="fas fa-check-circle"></i> Airport Lounge Access - Unlimited</li>
+      <li><i class="fas fa-check-circle"></i> BagAssure - Family</li>
+      <li><i class="fas fa-check-circle"></i> Doc In A Suitcase - Unlimited Vacations</li>
+      <li><i class="fas fa-check-circle"></i> Medi-Jet Service & Flight Insurance (200K)</li>
+      <li><i class="fas fa-check-circle"></i> Daily Discounts (US Merchants), TasteCard (UK)</li>
+      <li><i class="fas fa-check-circle"></i> Global Data eSIM & Personal Travel Agent</li>
+      <li><i class="fas fa-check-circle"></i> Concierge Assistant & Member Engagement Service</li>
+    </ul>
+  </section>
+
+  <!-- FAQ -->
+  <section class="glass">
+    <h2>Frequently Asked Questions</h2>
+    <details><summary>Is this an investment?</summary><p>No. This is an access-based lifestyle package. No equity or profit guarantees.</p></details>
+    <details><summary>Will this package ever be available publicly?</summary><p>Once the 100 Legacy Circle positions are filled, this package will never be listed on the website.</p></details>
+    <details><summary>How do I get started?</summary><p>Click the WhatsApp button to request access. A concierge will guide you privately.</p></details>
+  </section>
+
+  <!-- IMPORTANT CLARIFICATIONS -->
+  <section class="glass">
+    <h2>Important Clarifications</h2>
+    <p>This is not an investment. No equity is offered. No income or profit guarantees are made. Participation does not require recruiting. Benefits are access-based, education-driven, and utility-focused. This is a once-in-a-lifetime offer and will not be offered on our site for the general public. Once 100 spots have been pre-filled and paid for, the system will lock in your position and it cannot be replaced.</p>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section style="text-align:center; margin:60px 0;">
+    <a class="cta" href="https://wa.me/18683719412?text=Good%20day,%20I%20would%20like%20to%20gain%20access%20to%20this%20Exclusive%20Legacy%20Offer,%20how%20can%20I%20get%20started?">
+      <i class="fab fa-whatsapp"></i> Request Legacy Access Now
+    </a>
+  </section>
+
+  <footer>© 2025 Prozperia. Limited Legacy Circle Access. No income guarantees. No equity offered.</footer>
+
+  <script>
+    // Countdown timer
+    const targetDate = new Date('December 29, 2025 23:59:59').getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+      if(distance < 0){
+        document.getElementById('daysBox').innerHTML = '0<span>Days</span>';
+        document.getElementById('hoursBox').innerHTML = '0<span>Hours</span>';
+        document.getElementById('minutesBox').innerHTML = '0<span>Minutes</span>';
+        document.getElementById('secondsBox').innerHTML = '0<span>Seconds</span>';
+        return;
+      }
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24))/(1000*60*60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60))/(1000*60));
+      const seconds = Math.floor((distance % (1000 * 60))/1000);
+      document.getElementById('daysBox').innerHTML = `${days}<span>Days</span>`;
+      document.getElementById('hoursBox').innerHTML = `${hours}<span>Hours</span>`;
+      document.getElementById('minutesBox').innerHTML = `${minutes}<span>Minutes</span>`;
+      document.getElementById('secondsBox').innerHTML = `${seconds}<span>Seconds</span>`;
+    }, 1000);
+
+    // Spots fill animation
+    const spotsFill = document.getElementById('spotsFill');
+    let currentSpots = 10; // Example spots taken
+    const maxSpots = 100;
+    spotsFill.style.width = `${(currentSpots / maxSpots) * 100}%`;
+  </script>
+
+</body>
+</html>
